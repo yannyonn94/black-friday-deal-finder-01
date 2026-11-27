@@ -1,0 +1,343 @@
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/Archivo-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/Archivo-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --desk: #191613;
+  --paper: #fbf4e3;
+  --paper-edge: #f1e7cd;
+  --ink: #201a12;
+  --ink-soft: #4a4234;
+  --red: #b42318;
+  --red-dark: #8f1a12;
+  --green: #1e6b34;
+  --line: #d8cbb0;
+  --field: #fffdf6;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--desk); }
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: "Archivo", "Arial", sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+::selection { background: var(--red); color: #fff; }
+
+a { color: var(--red-dark); }
+a:hover { color: var(--red); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+.desk {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+
+.receipt {
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  padding: 44px 48px 36px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.receipt-head { text-align: center; border-bottom: 3px solid var(--ink); padding-bottom: 28px; }
+
+.receipt-no {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin: 18px 0 0;
+  color: var(--ink-soft);
+}
+
+h1 {
+  font-family: "Archivo", "Arial", sans-serif;
+  font-weight: 900;
+  font-size: 64px;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.receipt-sub {
+  max-width: 62ch;
+  margin: 20px auto 0;
+  font-size: 18px;
+  color: var(--ink-soft);
+}
+
+.totals {
+  display: flex;
+  gap: 16px;
+  margin-top: 28px;
+}
+.total-box {
+  flex: 1;
+  border: 2px solid var(--ink);
+  padding: 16px 18px;
+  text-align: left;
+  background: var(--field);
+}
+.total-box:first-child { background: var(--red); border-color: var(--red); color: #fff; }
+.total-box:first-child .total-label { color: #ffd9d4; }
+.total-label {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.total-big {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 52px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 6px 0;
+}
+.total-mid {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 2px 0 8px;
+}
+
+.stamp {
+  display: inline-block;
+  margin: 26px 0 0;
+  padding: 8px 16px;
+  border: 3px solid var(--red);
+  color: var(--red);
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  transform: rotate(-1.5deg);
+}
+
+h2 {
+  font-family: "Archivo", "Arial", sans-serif;
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+}
+
+.finder { padding: 32px 0 8px; border-bottom: 2px dashed var(--line); }
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+.toolbar label {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.toolbar label:first-child { grid-column: 1 / -1; }
+.toolbar input, .toolbar select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--field);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+}
+.toolbar input::placeholder { color: #6b5f45; }
+
+.result-count {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 18px 0 4px;
+}
+
+.deal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.deal {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 20px;
+  padding: 20px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.deal:last-child { border-bottom: 0; }
+.deal-name {
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.25;
+  margin: 0;
+}
+.deal-meta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 6px 0 0;
+}
+.deal-evidence { margin: 8px 0 0; font-size: 15px; color: var(--ink-soft); }
+.deal-source {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 8px 0 0;
+}
+.deal-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 15px;
+  transition: transform 120ms ease-out;
+}
+.deal-link:hover { text-decoration: underline; transform: translateY(-2px); }
+.deal:hover { background: #fffdf6; }
+.deal-price { text-align: right; min-width: 190px; }
+.deal-sale {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.deal-was {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+.deal-was s { text-decoration-thickness: 2px; }
+.deal-save {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--red);
+  margin-top: 4px;
+}
+.badge {
+  display: inline-block;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border: 2px solid currentColor;
+  margin-top: 10px;
+}
+.badge-low { color: var(--red); background: #fbe9e6; }
+.badge-strong { color: var(--green); background: #e3f0e6; }
+.badge-routine { color: #6b5f45; background: #efe8d5; }
+
+.empty { font-size: 18px; padding: 24px 0; }
+
+.price-check {
+  padding: 32px 0;
+  border-bottom: 2px dashed var(--line);
+}
+.price-check-product { font-weight: 800; font-size: 20px; margin: 0 0 14px; }
+.price-check-rows { list-style: none; margin: 0; padding: 0; }
+.price-check-rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 17px;
+}
+.price-check-rows strong { font-weight: 700; font-size: 22px; }
+.price-check-verdict { font-weight: 800; font-size: 18px; margin: 16px 0 0; }
+
+.verdict-key { padding: 32px 0; border-bottom: 2px dashed var(--line); }
+.verdict-key ul { list-style: none; margin: 0; padding: 0; }
+.verdict-key li { margin: 0 0 14px; font-size: 17px; }
+.verdict-key li .badge { margin: 0 8px 0 0; vertical-align: middle; }
+.verdict-key p { color: var(--ink-soft); margin: 18px 0 0; }
+
+.receipt-foot { padding-top: 28px; text-align: center; }
+.foot-line {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  margin: 0 0 16px;
+}
+.receipt-foot p { margin: 0 0 14px; }
+.sources { font-size: 14px; color: var(--ink-soft); max-width: 70ch; margin-left: auto; margin-right: auto; }
+
+@media (max-width: 720px) {
+  .desk { padding: 16px 10px 40px; }
+  .receipt { padding: 28px 18px 24px; }
+  h1 { font-size: 42px; }
+  .totals { flex-direction: column; }
+  .total-big { font-size: 44px; }
+  .toolbar { grid-template-columns: 1fr; }
+  .deal { grid-template-columns: 1fr; }
+  .deal-price { text-align: left; min-width: 0; margin-top: 12px; }
+  .deal-sale { font-size: 30px; }
+  h2 { font-size: 25px; }
+}

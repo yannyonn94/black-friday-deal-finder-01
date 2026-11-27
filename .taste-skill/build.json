@@ -1,0 +1,11 @@
+{
+ "page": "app/index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "Black Friday deal finder",
+ "primary": "Find a deal",
+ "rounds": 3,
+ "start": "2026-11-27T06:30:38.994Z",
+ "by": "gate.mjs --start"
+}

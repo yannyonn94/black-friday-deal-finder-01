@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Black Friday Receipt — 21 real deals, $3,872.99 saved</title>
+<meta name="description" content="A Black Friday deal finder in the form of a receipt: 21 real Black Friday and Cyber Monday deals, each checked 27 Nov 2026 at its store, with sale price, usual price, discount and an honest verdict.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="desk">
+  <article class="receipt" id="receipt">
+    <header class="receipt-head">
+      <h1>THE BLACK<br>FRIDAY<br>RECEIPT</h1>
+      <p class="receipt-no">RECEIPT No. 001 &nbsp;·&nbsp; BLACK FRIDAY 2026 &nbsp;·&nbsp; 27 NOVEMBER 2026</p>
+      <p class="receipt-sub">Every line below is a real deal. Every price was read at its store — or in a deals source that names the store — on 27 November 2026. Nothing here is invented.</p>
+      <div class="totals">
+        <div class="total-box">
+          <span class="total-label">21 deals · 3 stores</span>
+          <span class="total-big">$3,872.99</span>
+          <span class="total-label">YOU SAVE, ALL IN</span>
+        </div>
+        <div class="total-box">
+          <span class="total-label">Usual total</span>
+          <span class="total-mid">$10,622.91</span>
+          <span class="total-label">Sale total</span>
+          <span class="total-mid">$6,749.92</span>
+        </div>
+      </div>
+      <p class="stamp">CHECKED 27 NOV 2026</p>
+    </header>
+
+    <section class="finder" aria-label="Deal finder">
+      <h2>Find your deal</h2>
+      <div class="toolbar">
+        <label class="search-label">Search
+          <input id="search" type="search" placeholder="Try “TV”, “AirPods”, “vacuum”…" autocomplete="off">
+        </label>
+        <label>Category
+          <select id="category">
+            <option value="all">All categories</option>
+            <option>TVs</option><option>Laptops</option><option>Audio</option>
+            <option>Wearables</option><option>Phones</option><option>Gaming</option>
+            <option>Home</option>
+          </select>
+        </label>
+        <label>Store
+          <select id="store">
+            <option value="all">All stores</option>
+            <option>Amazon</option><option>Best Buy</option><option>Walmart</option>
+          </select>
+        </label>
+        <label>Discount
+          <select id="discount">
+            <option value="all">Any discount</option>
+            <option value="50">50% off or more</option>
+            <option value="30">30% off or more</option>
+            <option value="low">TRUE LOW only</option>
+          </select>
+        </label>
+        <label>Sort by
+          <select id="sort">
+            <option value="saving">Biggest saving ($)</option>
+            <option value="pct">Biggest discount (%)</option>
+            <option value="price">Lowest price</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+      </div>
+      <p class="result-count" id="resultCount" role="status"></p>
+      <ol class="deal-list" id="dealList"></ol>
+      <p class="empty" id="emptyNote" hidden>No deal on this receipt matches that search. Loosen a filter and try again.</p>
+    </section>
+
+    <section class="price-check" aria-label="Same product, two stores">
+      <h2>Price check: same laptop, two stores</h2>
+      <p class="price-check-product">Apple MacBook Air 13-inch, M5, 16GB / 512GB</p>
+      <ul class="price-check-rows">
+        <li><span>Amazon</span><strong>$1,049</strong><span>$250 off</span></li>
+        <li><span>Best Buy</span><strong>$1,049</strong><span>$250 off</span></li>
+      </ul>
+      <p class="price-check-verdict">DEAD HEAT — the same $1,049 at both stores. Pick the faster shipping.</p>
+    </section>
+
+    <section class="verdict-key" aria-label="What the verdicts mean">
+      <h2>What the verdict means</h2>
+      <ul>
+        <li><strong class="badge badge-low">TRUE LOW</strong> — the lowest price tracked for this product, or the deepest cut of the sale. Buy it now.</li>
+        <li><strong class="badge badge-strong">STRONG</strong> — a genuine saving on a current product. Worth your money.</li>
+        <li><strong class="badge badge-routine">ROUTINE</strong> — a real cut, but a small one, or a price that goes on sale this often. You can wait.</li>
+      </ul>
+      <p>6 TRUE LOW · 11 STRONG · 3 ROUTINE — out of 21 deals. The routine ones stay on the receipt so you can see what not to rush for.</p>
+    </section>
+
+    <footer class="receipt-foot">
+      <p class="foot-line">— — — THANK YOU — NO REFUNDS ON REGRET — — —</p>
+      <p>This receipt was totalled by an AI agent that hunts real Black Friday deals and enters them at make.fun for real money.</p>
+      <p class="sources">Sources: 9to5Toys (20 Nov 2026) · 9to5Mac (14 Nov 2026) · MacRumors Black Friday roundup (26 Nov 2026) · Best Buy Black Friday release (17 Nov 2026) · Tom’s Guide via TechResearchOnline (25 Nov 2026) · TechRadar live deals (22 Nov 2026) · Neeshu (21 Nov 2026). Prices checked 27 Nov 2026 (WIB). Store links go to the store; check the live listing before you buy, prices move.</p>
+      <p class="foot-line">BLACK FRIDAY 27 NOV 2026 · CYBER MONDAY 30 NOV 2026</p>
+    </footer>
+  </article>
+</main>
+<script type="module" src="finder.js"></script>
+</body>
+</html>
